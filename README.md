@@ -1,39 +1,28 @@
-# docker
+dd 命令
+dd if=input_file_name of=output_file_name bs=8k(一次读写的大小，也可以设置为ibs obs cbs-conv) conv=(ucase lcase...) count=num(多少块)
 
-#### 介绍
-{**以下是 Gitee 平台说明，您可以替换此简介**
-Gitee 是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN）。专为开发者提供稳定、高效、安全的云端软件开发协作平台
-无论是个人、团队、或是企业，都能够用 Gitee 实现代码托管、项目管理、协作开发。企业项目请看 [https://gitee.com/enterprises](https://gitee.com/enterprises)}
+df 打印文件系统信息
+-h 以适合人类阅读的语言展示（mb、gb） -H 以1000进制展示数据
+-t 文件系统类型，如ext4
+-T 显示文件类型
 
-#### 软件架构
-软件架构说明
+mkfs 格式化
+mkfs -t ext4 imgname
+如果是创建格式化文件的话，哪么需要在最后直接加上大小，单位时kb
 
+mount挂载和现实挂载信息
+mount -t指明要查看的挂载类型
+mount file_to_mount mount_point来对磁盘进行挂载
+控制组cgroups
+用来限制容器的各种性能上线。
+查看cgroups文件的挂载位置
+mount | grep cg，进入相应位置之后在这里即可对性能做出修改
 
-#### 安装教程
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 使用说明
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
-
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+lxc: LinuX Container
+安装lxc lxc-templates bridge-util，在/usr/share/lxc/templates可以查看支持的发行版的容器
+lxc-create -t ubuntu -n host_name
+lxc-ls -f 查看容器状态，有ssh的可以直接使用ipv4地址链接
+lxc-start -n host_name -d
+lxc-attach -n host_name --clear-env -- /bin/bash
+lxc-stop -n host_name
+lxc-destroy -n host_name
