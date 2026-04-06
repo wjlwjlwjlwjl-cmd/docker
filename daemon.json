@@ -1,0 +1,10 @@
+{
+  "features": {
+    "buildkit": true
+  },
+  "registry-mirrors": [
+    "https://docker.1ms.run",
+    "https://docker.xuanyuan.me",
+    "https://qv7kev47.mirror.aliyuncs.com"
+  ]
+}
