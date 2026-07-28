@@ -1,0 +1,234 @@
+{
+  "main": {
+    "id": "6bb186a4250cac62",
+    "type": "split",
+    "children": [
+      {
+        "id": "14168767509a7c44",
+        "type": "tabs",
+        "dimension": 9.107468123861565,
+        "children": [
+          {
+            "id": "4f2709dc9cee05cf",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "一、关于虚拟化、容器化.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "一、关于虚拟化、容器化 的大纲"
+            }
+          }
+        ]
+      },
+      {
+        "id": "6016dd12cd7cb69d",
+        "type": "tabs",
+        "dimension": 90.89253187613843,
+        "children": [
+          {
+            "id": "bba5f5a5517f0954",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "一、关于虚拟化、容器化.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "一、关于虚拟化、容器化 的大纲"
+            }
+          },
+          {
+            "id": "86636423df75b968",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "一、关于虚拟化、容器化.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "一、关于虚拟化、容器化"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "16eefc6f32ffc500",
+    "type": "split",
+    "children": [
+      {
+        "id": "0ceca24eb7c0ef5f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "eaf1885019f6fb78",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "a2c7bc2f7bb6c981",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "9deee44e3e9abc43",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "right": {
+    "id": "bc64f16851bfbe5a",
+    "type": "split",
+    "children": [
+      {
+        "id": "112d040327b58e2c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7c763b2bf223fa12",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "ret.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "ret 的反向链接列表"
+            }
+          },
+          {
+            "id": "12d16f722e99e715",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "ret.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "ret 的出链列表"
+            }
+          },
+          {
+            "id": "ec813a5f86b6712e",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "36f28eeffb273819",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "0955644da6c83be2",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "ret.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "ret 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "86636423df75b968",
+  "lastOpenFiles": [
+    "info.md",
+    "README.en.md",
+    "一、关于虚拟化、容器化.md",
+    "ret.md",
+    "-2,-3,3],[-5,-10,1],[10,30,-5.md"
+  ]
+}

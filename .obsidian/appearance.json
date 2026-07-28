@@ -1,0 +1,9 @@
+{
+  "baseFontSize": 26,
+  "showRibbon": false,
+  "cssTheme": "Atom",
+  "interfaceFontFamily": "Ubuntu Mono",
+  "textFontFamily": "Ubuntu Mono",
+  "monospaceFontFamily": "Ubuntu Mono",
+  "theme": "obsidian"
+}
