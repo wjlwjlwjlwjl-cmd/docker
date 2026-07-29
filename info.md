@@ -97,27 +97,29 @@ Example: stress --cpu 8 --io 4 --vm 2 --vm-bytes 128M --timeout 10s
 > 基于 cgroupv2
 
 1. 进入 cgroup 的内存控制目录 `/sys/fs/cgroup`，创建测试文件夹 `test_cpu`
+
 2. 系统为我们做好了初始化，这里我们关注两个文件，cgroup.procs 和 cpu.max
 
-	```shell
-	root@DESKTOP-OFM10JG:/sys/fs/cgroup/test_cpu# ls
-		cgroup.controllers      cgroup.stat.local       cpu.stat.local       memory.max           memory.swap.events
-		cgroup.events           cgroup.subtree_control  cpu.weight           memory.min           memory.swap.high
-		cgroup.freeze           cgroup.threads          cpu.weight.nice      memory.numa_stat     memory.swap.max
-		cgroup.kill             cgroup.type             io.pressure          memory.oom.group     memory.swap.peak
-		cgroup.max.depth        cpu.idle                memory.current       memory.peak          pids.current
-		cgroup.max.descendants  cpu.max                 memory.events        memory.pressure      pids.events
-		cgroup.pressure         cpu.max.burst           memory.events.local  memory.reclaim       pids.events.local
-		cgroup.procs            cpu.pressure            memory.high          memory.stat          pids.max
-		cgroup.stat             cpu.stat                memory.low           memory.swap.current  pids.peak
-	```
+   ```shell
+   root@DESKTOP-OFM10JG:/sys/fs/cgroup/test_cpu# ls
+       cgroup.controllers      cgroup.stat.local       cpu.stat.local       memory.max           memory.swap.events
+       cgroup.events           cgroup.subtree_control  cpu.weight           memory.min           memory.swap.high
+       cgroup.freeze           cgroup.threads          cpu.weight.nice      memory.numa_stat     memory.swap.max
+       cgroup.kill             cgroup.type             io.pressure          memory.oom.group     memory.swap.peak
+       cgroup.max.depth        cpu.idle                memory.current       memory.peak          pids.current
+       cgroup.max.descendants  cpu.max                 memory.events        memory.pressure      pids.events
+       cgroup.pressure         cpu.max.burst           memory.events.local  memory.reclaim       pids.events.local
+       cgroup.procs            cpu.pressure            memory.high          memory.stat          pids.max
+       cgroup.stat             cpu.stat                memory.low           memory.swap.current  pids.peak
+   ```
 
 3. 控制 cpu 使用率，cpu使用率 的计算公式cfs_quota_us/cfs_period_us，其中
-	
-	* `cfs_quota_us` 表示一个 cpu 带宽，单位为微秒。系统 cpu 总带宽，默认为 100000
-	* `cfs_period_us`，cgroup 用来限制 cpu 带宽，单位为微妙，最小为 1000
+
+   * `cfs_quota_us` 表示一个 cpu 带宽，单位为微秒。系统 cpu 总带宽，默认为 100000
+   * `cfs_period_us`，cgroup 用来限制 cpu 带宽，单位为微妙，最小为 1000
 
 4. 在 cpu.max，中，将 max 设置为 30000
+
 5. 开启 stress，进行 cpu 压力
 
 ```shell
@@ -150,7 +152,6 @@ root@DESKTOP-OFM10JG:/sys/fs/cgroup/test_cpu# echo 1601 > cgroup.procs
 8. 可以发现，stress 的 cpu 使用率受到控制
 
 ```shell
-
 11:06:08      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
 11:06:09        0      1601  100.00    0.00    0.00    0.00  100.00     2  stress
 
@@ -169,6 +170,7 @@ root@DESKTOP-OFM10JG:/sys/fs/cgroup/test_cpu# echo 1601 > cgroup.procs
 11:06:13      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
 11:06:14        0      1601   30.00    0.00    0.00   70.00   30.00     2  stress
 ```
+
 # 二、Docker 使用
 
 ## 2.1 基础命令
@@ -190,7 +192,7 @@ root@DESKTOP-OFM10JG:/sys/fs/cgroup/test_cpu# echo 1601 > cgroup.procs
 
 查看本地所有的镜像
 
-### 2.1.3 docker ps 
+### 2.1.3 docker ps
 
 查看由镜像创建的容器，会展示运行信息。`-q` 表示只展示 containerid，可以用来批量清除 `docker rm $(docker ps -aq)`
 
@@ -223,7 +225,7 @@ ssh ubuntu.tar user@ip:directory
 
 给一个镜像打上标签表明归属于远端那个仓库，后续可以通过 docker push 完成镜像的推送。远端存储镜像时，一方面会进行压缩，另一方面对于已经存在的镜像不会重复存储
 
-### 2.1.8 docker commit 
+### 2.1.8 docker commit
 
 从某个容器中制作出来新的镜像
 
@@ -235,12 +237,12 @@ ssh ubuntu.tar user@ip:directory
 
 前者实时查看容器的资源占用， 后者通过 `ps` 的方式查看（比如 docker top nginx_test aux）
 
->**常见问题**
+> **常见问题**
 >
->1. docker create 和 docker start 和 docker run 的区别
->	docker create 是从镜像创建一个容器，但是并不启动；docker start 是启动一个已经创建好的容器，可以是 docker stop 结束运行的容器，也可以是刚刚通过 docker create 创建的容器；docker run 是创建并启动一个容器（如果本地镜像的话会从 docker 仓库拉取）
->2. docker export 和 docker save
->	docker save 是对镜像文件操作，打包成 tar 文件，同时保存镜像源信息（如 layer 信息和历史记录），相对更大一些，通过 tar 文件导入搭配 docker load；docker export 是对容器操作，直接把这份容器形成 tar 文件，不再保留镜像元信息和联合文件系统每一层的信息，所以相对更小，搭配 docker import 导入
+> 1. docker create 和 docker start 和 docker run 的区别
+>    docker create 是从镜像创建一个容器，但是并不启动；docker start 是启动一个已经创建好的容器，可以是 docker stop 结束运行的容器，也可以是刚刚通过 docker create 创建的容器；docker run 是创建并启动一个容器（如果本地镜像的话会从 docker 仓库拉取）
+> 2. docker export 和 docker save
+>    docker save 是对镜像文件操作，打包成 tar 文件，同时保存镜像源信息（如 layer 信息和历史记录），相对更大一些，通过 tar 文件导入搭配 docker load；docker export 是对容器操作，直接把这份容器形成 tar 文件，不再保留镜像元信息和联合文件系统每一层的信息，所以相对更小，搭配 docker import 导入
 
 ## 2.2 什么是镜像
 
@@ -297,12 +299,13 @@ Docker 这种通过 namespace 隔离出资源的处理方式，一旦在容器�
 **通过 -v 或者 --mount 绑定卷**
 
 1. `-v my_vol:/app`，将前面创建的卷 my_vol 绑定到容器的 /app 目录
+
 2. `--mount type=volue,src=my_vol,dst=/app`，将前面创建的卷 my_vol 绑定到容器的 /app 目录，type有 `bind`、`volume`、`tmpfs`
 
-	* volume，docker 自动管理数据卷，容器停止时数据依然存在，默认位置在 `/var/lib/docker`，可以共享
-	* bind，绑定卷，可以自己指定绑定位置，数据也立即同步，但是注意权限问题，可以共享
-	* tmpfs，在内存中临时的数据存储区域，容器停止即销毁
-	* volume、bind、tmpfs，都会覆盖容器目的目录的内容（不是删除），但是有一些区别：volume，首次空卷挂载的时候，会复制容器目录中的内容；bind 不会进行复制，并且会直接显示宿主机相应目录的内容；tmpfs 会直接进行覆盖，而且总是空的，容器关闭后临时文件系统的内容会被清除
+   * volume，docker 自动管理数据卷，容器停止时数据依然存在，默认位置在 `/var/lib/docker`，可以共享
+   * bind，绑定卷，可以自己指定绑定位置，数据也立即同步，但是注意权限问题，可以共享
+   * tmpfs，在内存中临时的数据存储区域，容器停止即销毁
+   * volume、bind、tmpfs，都会覆盖容器目的目录的内容（不是删除），但是有一些区别：volume，首次空卷挂载的时候，会复制容器目录中的内容；bind 不会进行复制，并且会直接显示宿主机相应目录的内容；tmpfs 会直接进行覆盖，而且总是空的，容器关闭后临时文件系统的内容会被清除
 
 **绑定 tmpfs 临时文件系统**
 
@@ -358,7 +361,7 @@ mysql_test
 mysql_test
 ```
 
-4. 开始灾难恢复，重新创建 mysql 容器并以相同的方式设置挂载卷 
+4. 开始灾难恢复，重新创建 mysql 容器并以相同的方式设置挂载卷
 
 ```shell
 07:42:46 root@DESKTOP-OFM10JG ~ → docker run -it -d --name=mysql_test -e MYSQL_ROOT_PASSWORD=123456 -v /data/mysql:/var/lib/mysql mysql
@@ -426,21 +429,45 @@ e0b68d857d64
 09:51:29 root@DESKTOP-OFM10JG ~ → docker exec -it busybox_2 ping f802210b1443 -c 10
 PING f802210b1443 (172.18.0.5): 56 data bytes
 64 bytes from 172.18.0.5: seq=0 ttl=64 time=0.233 ms
-64 bytes from 172.18.0.5: seq=1 ttl=64 time=0.103 ms
-64 bytes from 172.18.0.5: seq=2 ttl=64 time=0.090 ms
-64 bytes from 172.18.0.5: seq=3 ttl=64 time=0.103 ms
-64 bytes from 172.18.0.5: seq=4 ttl=64 time=0.120 ms
-64 bytes from 172.18.0.5: seq=5 ttl=64 time=0.154 ms
-64 bytes from 172.18.0.5: seq=6 ttl=64 time=0.145 ms
 ```
 
 ### 3.2.2 host 网络
 
-直接共享宿主机的网络资源，如 ip 地址，以宿主机的身份使用网络
+直接共享宿主机的网络资源，如 ip 地址，以宿主机的身份使用网络，不会额外虚拟出网卡、ip 等，例如下面使用 `--network=host` 使用 host 网络创建的 busybox 容器，使用的网络资源就同宿主机
+
+对于需要直接与外界主机通信的容器，使用 host 网络比 bridge 合适，因为不存在端口转发的性能消耗；但是 host 网络也容易出现端口占用的问题
+
+```shell
+root@DESKTOP-R88A08G:/home/diinki/docker# docker exec -it busyboxhost ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST> mtu 1500 qdisc mq qlen 1000
+    link/ether 00:50:56:c0:00:01 brd ff:ff:ff:ff:ff:ff
+
+root@DESKTOP-R88A08G:/home/diinki/docker# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host proto kernel_lo
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    link/ether 00:50:56:c0:00:01 brd ff:ff:ff:ff:ff:ff
+```
+
+
 
 ### 3.2.3 container 网络
 
-也是直接使用别人的网络，但是不是宿主机而是其他容器
+也是直接使用别人的网络资源，但是不是宿主机而是其他容器，是一种介于 host 和 bridge 之间的状态：依赖的容器与被依赖的容器之间不存在网络隔离，但是与其他容器之间存在；但是当被依赖的容器关闭时，使用 container 网络的容器又将失去网络连接
 
 ### 3.2.4 none 网络
 
@@ -449,3 +476,5 @@ PING f802210b1443 (172.18.0.5): 56 data bytes
 ### 3.2.5 overlay 网络
 
 将多个 Docker 守护进程连接在一起，使集群服务能够相互通信。当我们需要运行在不同 Docker 主机上的容器进行通信时，或者当多个应用程序使用集群服务协同工作时，覆 盖网络是最佳选择。
+
+不给容器配置网络，这种情况下只具有 lo 本地环回
