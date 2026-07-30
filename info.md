@@ -463,8 +463,6 @@ root@DESKTOP-R88A08G:/home/diinki/docker# ip a
     link/ether 00:50:56:c0:00:01 brd ff:ff:ff:ff:ff:ff
 ```
 
-
-
 ### 3.2.3 container 网络
 
 也是直接使用别人的网络资源，但是不是宿主机而是其他容器，是一种介于 host 和 bridge 之间的状态：依赖的容器与被依赖的容器之间不存在网络隔离，但是与其他容器之间存在；但是当被依赖的容器关闭时，使用 container 网络的容器又将失去网络连接
@@ -478,3 +476,99 @@ root@DESKTOP-R88A08G:/home/diinki/docker# ip a
 将多个 Docker 守护进程连接在一起，使集群服务能够相互通信。当我们需要运行在不同 Docker 主机上的容器进行通信时，或者当多个应用程序使用集群服务协同工作时，覆 盖网络是最佳选择。
 
 不给容器配置网络，这种情况下只具有 lo 本地环回
+
+# 四、Docker compose 容器编排
+
+## 4.1 基本格式
+
+```yaml
+version: "3.8"
+services: # 服务，可以存在多个
+  servicename: # 服务名称，也是内部 bridge 网络可以使用的 DNS name，不是集群模式时相当于 docker run 时指定的名称
+    image: # 镜像的名字
+    command: # 可选，如果设置，覆盖容器启动的默认命令
+    environment: # 环境变量，等价于 docker run 中通过 -e 设置
+    volumes: # 可选，等价于 docker run 中 -v 绑定数据卷
+    networks: # 可选，等价于 docker run 中 --network 指定网络
+    ports: # 可选，等价于 docker run 中通过 -p 进行端口映射
+    build: # 构建目录
+    depends_on: #服务依赖配置
+    env_file: # 环境变量文件
+  # ...
+volumes: # 可选，等价于 docker volumes create
+networks: # 可选，等价于 docker network create
+```
+
+## 4.2 案例：nginx、mysql、redis
+
+```yaml
+services:
+    web:
+      image: nginx:latest
+      ports:
+        - "80:80"
+      volumes: 
+        - "/data/nginx-home:/usr/share/nginx/html"
+      networks:
+        - mynetwork
+      depends_on:
+        db: 
+          condition: service_healthy
+        redis: 
+          condition: service_healthy
+    db:
+      image: mysql:latest
+      ports:
+        - "3306:3306"
+      volumes:
+        - "/data/mysql-home:/var/lib/mysql"
+      networks:
+        - mynetwork
+      environment:
+        - MYSQL_ROOT_PASSWORD=123456
+      healthcheck:
+        test: mysql -uroot -p123456 -e "select 1"
+        interval: 10s
+        timeout: 5s
+        retries: 10
+    redis:
+      image: redis:latest
+      ports:
+        - "6379:6379"
+      networks:
+        - mynetwork
+      healthcheck:
+        test: redis-cli ping
+        interval: 10s
+        timeout: 5s
+        retries: 5
+networks:
+  mynetwork:
+```
+
+## 4.3 docker compose 常见问题
+
+1. docker compose up/run/start 的区别
+
+   * `up`，会创建并启动 compose 文件中的所有内容，并创建 docker 卷、network 等内容；如果没有 `-d`，会直接在前台运行并输出日志，若指明了 `-d`，那么当容器全部启动后，compose 进城退出
+
+   * `run`，运行指定的服务，对于该服务创建临时容器；对于依赖的服务也会启动，如果还没有创建容器，那么会创建依赖服务的容器（不是临时的）
+
+   * `start`，不会创建容器，只是启动已经处于停止状态的服务容器
+
+2. 怎样创建一个 compose 文件的多个副本？
+
+   * docker compose 通过 project name 来区分资源，比如容器名、网络名、volume 名
+
+   * 也可以指定环境变量 `COMPOSE_PROJECT_NAME`，直接使用 `docker compose up` 即可创建
+
+   * 通过 `-p` 指定 project name，即可创建多个副本，比如
+
+```shell
+docker compose -p project1 up -d
+docker compose -p project2 up -d  
+```
+
+3. 启动顺序可以指定吗？
+
+   * 可以，通过 depend_on 指定依赖的容器，并且可以配合 health_check 等待制定容器正常可用后再创建
